@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": true,
+    "posts": {
+      ".indexOn": ["timestamp"]
+    },
+    "messages": {
+      ".indexOn": ["timestamp"]
+    },
+    "users": {
+      "$uid": {
+        ".read": true,
+        ".write": "$uid === auth.uid || auth === null"
+      }
+    }
+  }
+}
